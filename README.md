@@ -1,1 +1,39 @@
-# CS330
+# Reflexión sobre el Proyecto Final de CS-330
+
+## ¿Cómo abordo el diseño de software?
+
+### ¿Qué nuevas habilidades de diseño le ha ayudado a desarrollar su trabajo en el Proyecto final?
+
+El Proyecto final me ayudó a desarrollar la habilidad de convertir una referencia visual en una escena organizada y compuesta por componentes reutilizables. En lugar de pensar en cada objeto como una pieza única, aprendí a descomponerlo en primitivas como la botella Takeya que se construyó con cilindros, un cilindro cónico y un toroide; el monitor, con cajas y un plano; y la caja del mouse Logitech MX Master 3S, con un cuerpo base y planos texturizados para sus caras. También mejoré mi capacidad para diseñar la apariencia de una escena mediante la relación entre geometría, proporciones, texturas, materiales e iluminación. Esto me enseñó que el diseño de software gráfico no consiste únicamente en hacer que los objetos aparezcan, sino en organizar sus componentes para que sean coherentes, comprensibles y fáciles de modificar.
+
+### ¿Qué proceso de diseño siguió para completar su Proyecto final?
+
+Comencé analizando la fotografía de referencia y seleccionando los objetos que necesitaba reproducir que fueron la botella, el monitor, la caja del mouse y la tarjeta de acceso con su estuche transparente. Después identifiqué las formas básicas, las proporciones y las posiciones de cada objeto, y planifiqué cómo combinarlas sobre un plano que representara el escritorio. A continuación, construí primero la geometría y luego incorporé texturas, materiales, iluminación Phong y navegación. Organicé el programa separando las responsabilidades entre `MainCode`, `SceneManager`, `ViewManager` y los shaders; además, dividí el renderizado en funciones específicas como `RenderBotella()`, `RenderMonitor()`, `RenderCajaMouse()` y `RenderTarjeta()`. Finalmente, revisé la escena desde distintos ángulos y ajusté escalas, posiciones, coordenadas UV, transparencia, colores y brillos hasta lograr una representación más cercana a la referencia.
+
+### ¿Cómo podrían aplicarse las tácticas de su enfoque de diseño en futuros trabajos?
+
+En futuros trabajos puedo aplicar la descomposición de un problema complejo en partes pequeñas, la separación de responsabilidades y la creación de funciones reutilizables. Por ejemplo, `RenderCaraPlana()` me permitió repetir el mismo procedimiento en la pantalla y en diferentes caras del empaque sin duplicar toda la lógica, mientras que las etiquetas centralizadas para texturas y materiales redujeron la posibilidad de errores. Estas tácticas también son útiles fuera de la computación gráfica: puedo comenzar con una versión sencilla y funcional, definir interfaces claras entre módulos, reutilizar operaciones comunes y añadir detalles gradualmente. Así, el diseño se convierte en un proceso iterativo y verificable, en lugar de intentar resolver todo el sistema al mismo tiempo.
+
+## ¿Cómo abordo el desarrollo de programas?
+
+### ¿Qué nuevas estrategias de desarrollo utilizó mientras trabajaba en su escena 3D?
+
+Utilicé una estrategia incremental en la que primero logré que cada primitiva se dibujara correctamente y después añadí posición, escala, rotación, textura, material e iluminación. También aproveché funciones auxiliares como `SetTransformations()`, `SetShaderTexture()`, `SetShaderMaterial()` y `SetShaderSecondTexture()` para mantener un flujo consistente durante el dibujo. Otra estrategia importante fue comunicar el código C++ con los shaders GLSL mediante uniforms, lo que me permitió mezclar dos texturas en la botella, activar o desactivar la iluminación y aplicar distintos materiales sin crear un shader independiente para cada objeto. Además, utilicé blending y un valor alfa de 0,3 para representar el estuche transparente, y organicé la cámara con callbacks del ratón, movimiento dependiente de `gDeltaTime` y proyecciones en perspectiva y ortográfica.
+
+### ¿Cómo influyó la iteración en su desarrollo?
+
+La iteración fue fundamental porque muchos problemas solo se hacían visibles al ejecutar y observar la escena. Ajustar una escala o una posición en el código no siempre garantizaba que las piezas quedaran alineadas; por eso revisé repetidamente la altura del cuello y la tapa de la botella, el soporte del monitor y la ubicación de los planos sobre la caja del mouse. También desplacé ligeramente esos planos hacia afuera para evitar que compitieran con la superficie de la caja durante el renderizado. Después de recibir retroalimentación, corregí `CalcLightSource()` para incorporar los colores difuso y especular de cada luz y del material; como ese cambio redujo el brillo, volví a ajustar las luces principal y de relleno. La transformación de las normales en el vertex shader y los cambios en los materiales fueron otros ejemplos de cómo probar, observar y corregir mejoró tanto el resultado visual como mi comprensión del sistema.
+
+### ¿Cómo ha evolucionado su enfoque del desarrollo de código a lo largo de las entregas que lo llevaron a la finalización del Proyecto final?
+
+Al inicio me concentraba principalmente en comprender las primitivas y lograr que una forma apareciera en la ventana. Con las entregas siguientes, mi enfoque cambió hacia la construcción de objetos compuestos, la aplicación correcta de texturas y la creación de una escena completa con iluminación y navegación. También pasé de modificar valores de forma aislada a pensar en la estructura general del programa, en la reutilización de mallas y en la separación entre preparación y renderizado. Para la entrega final, ya no consideraba suficiente que el código compilara porque tambien procuraba que fuera legible, modular y coherente, que administrara correctamente sus recursos y que cada objeto respondiera de manera apropiada a la cámara, la luz y los materiales. Esta evolución me enseñó a desarrollar pensando tanto en el resultado visible como en el mantenimiento del código.
+
+## ¿Cómo pueden ayudarme las ciencias computacionales a alcanzar mis metas?
+
+### ¿Qué nuevos conocimientos y habilidades le ofreció la computación gráfica y visualización que podrá aplicar en su futuro desarrollo académico?
+
+La computación gráfica y visualización me permitió aplicar de forma práctica conceptos de álgebra lineal, geometría y programación que antes podían parecer abstractos. Comprendí mejor cómo las matrices modelo, vista y proyección transforman coordenadas tridimensionales en una imagen bidimensional, y cómo las escalas no uniformes afectan las normales utilizadas en la iluminación. También adquirí conocimientos sobre el pipeline de OpenGL, shaders, coordenadas UV, muestreo y mezcla de texturas, modelo Phong, transparencia y profundidad. Estas habilidades fortalecen mi preparación para cursos y proyectos relacionados con gráficos, simulación, realidad virtual, videojuegos y visualización de datos, además de mejorar mi capacidad para razonar espacialmente y depurar problemas que involucran tanto matemáticas como software.
+
+### ¿De qué manera la computación gráfica y visualización le aportan nuevos conocimientos y habilidades que puede aplicar en su futuro desarrollo profesional?
+
+Profesionalmente, este proyecto me aporta experiencia en el desarrollo de aplicaciones interactivas y en la integración de varias tecnologías, como C++, OpenGL, GLFW, GLEW, GLM y GLSL. Aprendí a coordinar el trabajo entre la CPU y la GPU, procesar entradas del usuario, administrar texturas y construir una experiencia navegable con movimiento independiente de la velocidad de los fotogramas. Más allá de los gráficos, la iteración, la modularidad, la depuración visual y la atención al rendimiento y a los recursos son competencias transferibles al desarrollo de simuladores, herramientas de ingeniería, interfaces técnicas, productos multimedia y sistemas interactivos. En conjunto, las ciencias computacionales me ayudan a acercarme a mis metas porque me permiten transformar ideas y requisitos en soluciones concretas, comprobables y útiles para otras personas.
